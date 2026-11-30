@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme {
+  --color-shell: #0b0909;
+  --color-panel: #171211;
+  --color-panel-2: #231a18;
+  --color-seam: #3d2a26;
+  --color-ink: #fff5ed;
+  --color-muted: #d8b8ac;
+  --color-faint: #a08177;
+  --color-road: #ff9e96;
+  --color-water: #e9c6a2;
+  --color-power: #f6d08c;
+  --color-sanitation: #f0dfca;
+  --color-focus: #f6d08c;
+  --font-sans: "Fira Sans", system-ui, sans-serif;
+  --font-mono: "Fira Code", ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  font-family: var(--font-sans);
+  background: var(--color-shell);
+  color: var(--color-ink);
+  font-synthesis: none;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(1100px 520px at 82% -14%, rgba(246, 208, 140, 0.11), transparent 68%),
+    radial-gradient(720px 420px at -8% 12%, rgba(255, 158, 150, 0.06), transparent 70%),
+    var(--color-shell);
+}
+
+button, input, select, textarea { font: inherit; }
+
+button { cursor: pointer; }
+
+::selection { background: rgba(246, 208, 140, 0.3); color: var(--color-ink); }
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--color-shell); }
+::-webkit-scrollbar-thumb {
+  background: #4a332e;
+  border: 2px solid var(--color-shell);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover { background: #6b4a41; }
+
+.tabular { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+.panel {
+  background: linear-gradient(180deg, rgba(35, 26, 24, 0.94), rgba(23, 18, 17, 0.97));
+  border: 1px solid var(--color-seam);
+  border-radius: 10px;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.42);
+}
+
+.hairline { height: 1px; background: var(--color-seam); }
+
+@keyframes trace-dash { to { stroke-dashoffset: -40; } }
+@keyframes soft-pulse { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+
+.route-trace {
+  stroke-dasharray: 6 8;
+  animation: trace-dash 1.6s linear infinite;
+}
+
+.live-dot { animation: soft-pulse 2.4s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .route-trace, .live-dot { animation: none; }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
