@@ -172,25 +172,6 @@ The sample includes intentionally repeated patterns—for example, recurring fee
 
 **No real citizen dataset is required for the demo.** Citizen references in the generated data are synthetic identifiers; they are not proof of real-world identity or anonymization of an actual dataset.
 
-## Optional GenAI: AI Root Cause Copilot
-
-RepeatGuard includes an optional server-side Gemini integration on the Root Causes page. It sends a selected cluster's bounded complaint evidence to the Gemini API and displays a structured analysis: a short summary, probable causes linked to evidence IDs, preventive action ideas, a citizen-update draft, and uncertainties requiring human inspection.
-
-The existing TF-IDF/cosine-similarity repeat detection and rule-based clusters remain the source of matching and grouping. GenAI explains the supplied evidence; it does not determine repeat scores, confirm engineering causes, or automatically approve actions.
-
-### Configure on Vercel
-
-1. Create a Gemini API key in [Google AI Studio](https://aistudio.google.com/apikey).
-2. In Vercel, open the RepeatGuard project → **Settings → Environment Variables**.
-3. Add `GEMINI_API_KEY` with the key value. Keep it server-side; never use a `VITE_*` prefix or commit the key.
-4. Optionally add `GEMINI_MODEL` (default: `gemini-2.5-flash`) if you select another model available to your API key.
-5. Apply the variables to the Production environment and redeploy the latest `main` deployment.
-6. Open **Root Causes**, select a cluster, and click **Generate AI analysis**.
-
-The AI endpoint is `/api/ai`; it calls Gemini from a Vercel serverless function, so the API key is not sent to the browser. The AI feature needs internet access and a valid Gemini API key/quota. Provider free-tier availability and limits can change; check the current Google AI Studio usage page. Local `npm run dev` does not automatically run Vercel Functions, so test this endpoint on a Vercel deployment or run the project with Vercel's local development tooling.
-
-Only synthetic/demo complaint evidence should be sent to the model. Do not send real personal or sensitive citizen data. AI outputs are hypotheses and drafts for officer review, not verified findings or official decisions. The endpoint applies basic request validation, same-origin checking, and best-effort in-memory rate limiting; these controls are not a substitute for production authentication, authorization, and a durable rate limiter.
-
 ## Run locally
 
 ### Prerequisites
