@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-labelledby="title desc">
+  <title id="title">RepeatGuard — Find the pattern. Understand the cause. Prevent the repeat.</title>
+  <desc id="desc">A warm charcoal dashboard-inspired banner with a connected complaint network motif in coral, cream, and golden yellow.</desc>
+  <defs>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M36 0H0V36" fill="none" stroke="#3d2a26" stroke-width="1" opacity=".42"/>
+    </pattern>
+    <linearGradient id="glow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6d08c" stop-opacity=".13"/>
+      <stop offset="1" stop-color="#ff9e96" stop-opacity=".02"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="360" rx="22" fill="#0b0909"/>
+  <rect width="1280" height="360" rx="22" fill="url(#grid)"/>
+  <rect width="1280" height="360" rx="22" fill="url(#glow)"/>
+  <path d="M0 290C220 220 300 390 520 290S860 180 1280 270" fill="none" stroke="#3d2a26" stroke-width="1.5" opacity=".75"/>
+  <g transform="translate(850 52)">
+    <path d="M20 220L145 220L215 92L350 92L430 168" fill="none" stroke="#f6d08c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M145 220L215 282L350 282" fill="none" stroke="#ff9e96" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>
+    <path d="M215 92L285 20L420 20" fill="none" stroke="#e9c6a2" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+    <g fill="#0b0909" stroke-width="5">
+      <circle cx="20" cy="220" r="13" stroke="#ff9e96"/>
+      <circle cx="145" cy="220" r="13" stroke="#f6d08c"/>
+      <circle cx="215" cy="92" r="13" stroke="#e9c6a2"/>
+      <circle cx="350" cy="92" r="13" stroke="#fff5ed"/>
+      <circle cx="430" cy="168" r="13" stroke="#f6d08c"/>
+      <circle cx="215" cy="282" r="11" stroke="#ff9e96"/>
+      <circle cx="350" cy="282" r="11" stroke="#ff9e96"/>
+      <circle cx="285" cy="20" r="10" stroke="#e9c6a2"/>
+      <circle cx="420" cy="20" r="10" stroke="#fff5ed"/>
+    </g>
+    <g fill="#d8b8ac" font-family="monospace" font-size="12" letter-spacing="2">
+      <text x="0" y="258">INTAKE</text>
+      <text x="155" y="254">MATCH</text>
+      <text x="236" y="126">CAUSE</text>
+      <text x="356" y="60">ACTION</text>
+      <text x="350" y="316">VERIFY</text>
+    </g>
+  </g>
+  <g transform="translate(72 82)">
+    <rect x="0" y="0" width="7" height="178" rx="3.5" fill="#f6d08c"/>
+    <text x="34" y="28" fill="#f6d08c" font-family="monospace" font-size="13" letter-spacing="4">GRIEVANCE INTELLIGENCE</text>
+    <text x="30" y="105" fill="#fff5ed" font-family="Arial, Helvetica, sans-serif" font-size="68" font-weight="700" letter-spacing="-2">RepeatGuard</text>
+    <text x="34" y="151" fill="#d8b8ac" font-family="Arial, Helvetica, sans-serif" font-size="23">Find the pattern. Understand the cause.</text>
+    <text x="34" y="182" fill="#d8b8ac" font-family="Arial, Helvetica, sans-serif" font-size="23">Prevent the repeat.</text>
+  </g>
+  <g transform="translate(72 310)" fill="#a08177" font-family="monospace" font-size="11" letter-spacing="2">
+    <text>REPEAT RADAR</text><circle cx="132" cy="-4" r="2.5" fill="#ff9e96"/>
+    <text x="150">ROOT-CAUSE SIGNALS</text><circle cx="332" cy="-4" r="2.5" fill="#f6d08c"/>
+    <text x="350">PREVENTION</text><circle cx="465" cy="-4" r="2.5" fill="#e9c6a2"/>
+    <text x="483">AUDIT TRAIL</text>
+  </g>
+</svg>
