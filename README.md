@@ -330,6 +330,15 @@ repeatguard/
 └── package.json
 ```
 
+## Problem Analysis & Real-World Implementation
+
+The implementation report documents the problem statement, proposed solution, current prototype limitations, code-level findings, security and privacy requirements, recommended technology additions, and a phased real-world deployment roadmap.
+
+- **[View / Download the PDF Report](./docs/REAL_WORLD_IMPLEMENTATION_REPORT.pdf)**
+- [Read the Markdown source](./docs/REAL_WORLD_IMPLEMENTATION_REPORT.md)
+
+The PDF is generated from the Markdown report by GitHub Actions whenever the report source changes.
+
 ## Demo & project links
 
 - **Live demo:** https://repeatguard.vercel.app
