@@ -45,6 +45,57 @@ Most basic grievance workflows focus on one ticket at a time. RepeatGuard focuse
 
 The application is a decision-support prototype. It does not autonomously decide fault, prove a root cause, or replace field investigation.
 
+## Product preview
+
+<p align="center">
+  <a href="https://repeatguard.vercel.app">
+    <img src="./public/screenshots/overview.png" alt="RepeatGuard overview dashboard" width="100%" />
+  </a>
+  <br />
+  <sub><b>Overview</b> — a quick look at grievance activity and recurring patterns</sub>
+</p>
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="./public/screenshots/repeat-radar.png" alt="Repeat Radar page" width="100%" />
+      <b>Repeat Radar</b><br />
+      <sub>Inspect similar complaints and matching evidence</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="./public/screenshots/root-causes.png" alt="Root Causes page" width="100%" />
+      <b>Root Causes</b><br />
+      <sub>Explore recurring clusters and probable causes</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="./public/screenshots/prevention.png" alt="Prevention page" width="100%" />
+      <b>Prevention</b><br />
+      <sub>Review preventive actions and scenario estimates</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="./public/screenshots/citizen-intake.png" alt="Citizen Intake page" width="100%" />
+      <b>Citizen Intake</b><br />
+      <sub>Submit a structured grievance</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="./public/screenshots/grievance-queue.png" alt="Grievance Queue page" width="100%" />
+      <b>Grievance Queue</b><br />
+      <sub>Search and review submitted records</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="./public/screenshots/audit-verify.png" alt="Audit and Verify page" width="100%" />
+      <b>Audit &amp; Verify</b><br />
+      <sub>Inspect record fingerprints and audit events</sub>
+    </td>
+  </tr>
+</table>
+
+---
+
 ## Explore the product
 
 | Page | Route | What to explore |
