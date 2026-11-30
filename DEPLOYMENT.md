@@ -11,6 +11,19 @@ Deployment is **not done**. Ask before publishing.
    - Publishable key (`sb_publishable_...`; older projects call it `anon key`)
 4. Never copy the secret / service-role key into the frontend.
 
+### Direct migration (no SQL editor)
+
+If you have the Postgres connection string instead, the schema can be applied from Node:
+
+```powershell
+$env:SUPABASE_DB_URL = "postgresql://postgres:<password>@db.<project-ref>.supabase.co:5432/postgres?sslmode=require&uselibpqcompat=true"
+npm run db:setup
+npm run db:check
+Remove-Item Env:\SUPABASE_DB_URL
+```
+
+`uselibpqcompat=true` avoids the Node `self-signed certificate` error on Windows. Keep the password out of the repo and rotate it if it was ever pasted into chat.
+
 ## 2. Local environment
 
 ```powershell
