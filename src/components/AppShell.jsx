@@ -87,7 +87,7 @@ export default function AppShell() {
         </nav>
         <div className="rounded-lg border border-seam bg-shell/60 p-3">
           <p className="text-[10px] text-faint">DATA SOURCE</p>
-          <p className="mt-1 text-xs font-medium text-ink">{dbMode === 'supabase' ? 'Supabase connected' : 'Local browser demo'}</p>
+          <p className="mt-1 text-xs font-medium text-ink">{dbMode === 'api' ? 'Supabase connected' : 'Local browser demo'}</p>
           <p className="tabular mt-1 truncate text-[10px] text-muted">{fingerprint ? `${fingerprint.slice(0, 12)}…` : 'hashing…'}</p>
         </div>
       </aside>
@@ -121,7 +121,7 @@ export default function AppShell() {
             </div>
             <span className="ml-auto hidden items-center gap-1.5 rounded-full border border-seam px-2.5 py-1 text-[10px] text-muted sm:inline-flex">
               <span className="live-dot h-1.5 w-1.5 rounded-full bg-road" aria-hidden="true" />
-              <span className="tabular">{dbMode === 'supabase' ? 'supabase · live' : 'local · offline'}</span>
+              <span className="tabular">{dbMode === 'api' ? 'api · live' : 'local · offline'}</span>
             </span>
             <Button size="sm" variant={showUpload ? 'primary' : 'ghost'} onClick={() => setShowUpload((current) => !current)}>
               <Upload size={14} aria-hidden="true" />

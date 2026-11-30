@@ -9,7 +9,7 @@ export default function AuditPage() {
   return (
     <div className="grid gap-4 lg:grid-cols-[minmax(300px,0.85fr)_minmax(0,1.15fr)]">
       <div className="space-y-4">
-        <Panel title="Dataset verification" meta={dbMode === 'supabase' ? 'supabase' : 'local'} action={<Badge tone={dbMode === 'supabase' ? 'low' : 'elevated'}>{dbMode}</Badge>}>
+        <Panel title="Dataset verification" meta={dbMode === 'api' ? 'server' : 'local'} action={<Badge tone={dbMode === 'api' ? 'low' : 'elevated'}>{dbMode}</Badge>}>
           <div className="rounded-lg border border-seam bg-shell/50 p-3">
             <p className="flex items-center gap-2 text-[10px] text-faint"><Database size={12} aria-hidden="true" /> SHA-256 DATASET FINGERPRINT</p>
             <p className="tabular mt-2 break-all text-[11px] leading-relaxed text-ink">{fingerprint || 'hashing…'}</p>

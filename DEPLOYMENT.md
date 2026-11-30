@@ -1,19 +1,21 @@
 # Deployment
 
-Deployment is **not done**. Ask before publishing.
+Live: https://repeatguard.vercel.app
+PR: https://github.com/ap371-cloud/repeatguard/pull/1
+
+## Architecture
+
+The browser has **no database key**. Production builds call a same-origin Vercel Function at `/api/db`. That function holds the Postgres connection string in an encrypted Vercel Secret (`DATABASE_URL`) and talks to Supabase server-side.
+
+```text
+Browser (no keys) → /api/db (Vercel Function) → Supabase Postgres
+```
+
+Local `npm run dev` needs no env. It uses browser storage fallback so the demo still works offline.
 
 ## 1. Supabase (free tier)
 
-1. Create a project at https://supabase.com.
-2. Open **SQL Editor** and run `supabase/schema.sql`.
-3. Open **Project Settings → API** and copy:
-   - Project URL
-   - Publishable key (`sb_publishable_...`; older projects call it `anon key`)
-4. Never copy the secret / service-role key into the frontend.
-
-### Direct migration (no SQL editor)
-
-If you have the Postgres connection string instead, the schema can be applied from Node:
+Schema is in `supabase/schema.sql`. Apply it in the SQL Editor, or directly from Node:
 
 ```powershell
 $env:SUPABASE_DB_URL = "postgresql://postgres:<password>@db.<project-ref>.supabase.co:5432/postgres?sslmode=require&uselibpqcompat=true"
@@ -22,24 +24,38 @@ npm run db:check
 Remove-Item Env:\SUPABASE_DB_URL
 ```
 
-`uselibpqcompat=true` avoids the Node `self-signed certificate` error on Windows. Keep the password out of the repo and rotate it if it was ever pasted into chat.
+`uselibpqcompat=true` avoids the Node `self-signed certificate` error on Windows.
 
-## 2. Local environment
+Then remove all anonymous access — the app no longer needs browser keys:
 
 ```powershell
-Copy-Item .env.example .env.local
+$env:SUPABASE_DB_URL = "<same connection string>"
+npm run db:harden
+npm run db:check
+Remove-Item Env:\SUPABASE_DB_URL
 ```
 
-Fill `.env.local`:
+`db:check` should report `"policies": []`. The server uses the Postgres role, so RLS does not block it, while any leaked browser key has zero access.
 
-```env
-VITE_SUPABASE_URL=https://your-project.supabase.co
-VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_xxxxxxxx
+## 2. Vercel environment
+
+Set `DATABASE_URL` as a **Secret**, for Production and Preview:
+
+```powershell
+Get-Content .\path-to-url.txt -Raw | vercel env add DATABASE_URL "production,preview" --sensitive --force --yes
 ```
 
-If these are absent, the app runs in local-browser mode. The build still succeeds.
+Do not use `--no-sensitive`, do not add a `VITE_` prefix, and do not commit the URL. `vercel env ls` should show the variable as `Secret` with the value hidden.
 
-## 3. Verify locally
+Deploy:
+
+```powershell
+vercel deploy --prod --yes
+```
+
+Vercel SSO deployment protection is disabled so the site is public. Git fork protection stays enabled.
+
+## 3. Local verification
 
 ```powershell
 npm install
@@ -47,16 +63,12 @@ npm run build
 npm run dev
 ```
 
-Check: routes work directly, upload writes to Supabase when configured, Verify creates a hash + audit event, Accept action appears in the audit log.
+Without env, the app shows `local · offline`. To test the real API locally, use `vercel dev` with `DATABASE_URL` in `.env.local` — the app then shows `api · live`.
 
-## 4. Vercel
+## 4. Security notes
 
-- Framework: Vite
-- Build command: `npm run build`
-- Output directory: `dist`
-- Add the two `VITE_SUPABASE_*` environment variables in Project Settings.
-- `vercel.json` already rewrites client routes to `index.html`.
-
-## Production warning
-
-`supabase/schema.sql` currently grants anonymous read/write for demo speed because there is no login UI. Before real deployment, enable Supabase Auth, replace the `anon` policies with `authenticated` policies scoped by `auth.uid()`, and remove the broad `for all` policy.
+- No browser key, service-role key, or password lives in the repo or frontend bundle.
+- `anon` and `authenticated` have zero table grants and zero policies.
+- Hashes are computed server-side during verification; the client cannot forge them.
+- The audit log is written by the server with actor `server`.
+- If the Postgres password was ever pasted into chat, rotate it and update the Vercel Secret with the same `vercel env add` command above.

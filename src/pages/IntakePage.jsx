@@ -21,7 +21,7 @@ export default function IntakePage() {
       <div className="space-y-4">
         <Panel title="Where the filing goes" meta="storage + verification">
           <div className="space-y-3 text-xs leading-relaxed text-muted">
-            <p className="flex items-start gap-2"><Database size={14} className="mt-0.5 shrink-0 text-power" aria-hidden="true" /><span>{dbMode === 'supabase' ? 'Saved to Supabase grievances table through the publishable key.' : 'No keys configured — saved to this browser only.'}</span></p>
+            <p className="flex items-start gap-2"><Database size={14} className="mt-0.5 shrink-0 text-power" aria-hidden="true" /><span>{dbMode === 'api' ? 'Saved through the server proxy; no key is exposed in the browser.' : 'No backend configured — saved to this browser only.'}</span></p>
             <p className="flex items-start gap-2"><ShieldCheck size={14} className="mt-0.5 shrink-0 text-road" aria-hidden="true" /><span>An intake event is appended to the audit log with the new complaint id.</span></p>
           </div>
           <div className="mt-4 rounded-lg border border-seam bg-shell/50 p-3">

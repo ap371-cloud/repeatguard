@@ -1,14 +1,9 @@
-import { createClient } from '@supabase/supabase-js'
 import { syntheticComplaints } from '../data/sampleData.js'
 
-const url = import.meta.env.VITE_SUPABASE_URL
-const publishableKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY ?? import.meta.env.VITE_SUPABASE_ANON_KEY
+const API_ENDPOINT = '/api/db'
 
-export const supabase = url && publishableKey
-  ? createClient(url, publishableKey, { auth: { persistSession: false } })
-  : null
-
-export const dbMode = supabase ? 'supabase' : 'local'
+// Production builds speak only to the server proxy; no browser key exists.
+export const dbMode = import.meta.env.PROD ? 'api' : 'local'
 
 const COMPLAINTS_KEY = 'repeatguard:v1'
 const AUDIT_KEY = 'repeatguard:audit:v1'
@@ -54,6 +49,28 @@ function mapRow(row) {
   }
 }
 
+async function apiRequest(action, payload = null) {
+  const isWrite = payload !== null
+  const response = await fetch(isWrite ? API_ENDPOINT : `${API_ENDPOINT}?action=${action}`, {
+    method: isWrite ? 'POST' : 'GET',
+    headers: isWrite ? { 'Content-Type': 'application/json' } : undefined,
+    body: isWrite ? JSON.stringify({ action, ...payload }) : undefined,
+  })
+  if (!response.ok) {
+    const detail = await response.text()
+    throw new Error(`DB API ${response.status}: ${detail.slice(0, 160)}`)
+  }
+  return response.json()
+}
+
+async function apiRequestSafe(action, payload) {
+  try {
+    return await apiRequest(action, payload)
+  } catch {
+    return null
+  }
+}
+
 export async function hashRecords(rows) {
   const payload = rows
     .map((row) => `${row.id}|${row.date}|${row.text}|${row.citizen_hash ?? ''}`)
@@ -65,21 +82,16 @@ export async function hashRecords(rows) {
 }
 
 export async function loadComplaints() {
-  if (!supabase) return readComplaintsLocal()
+  if (dbMode !== 'api') return readComplaintsLocal()
 
-  const { data, error } = await supabase
-    .from('grievances')
-    .select('*')
-    .order('date', { ascending: false })
+  const rows = await apiRequest('bootstrap')
+  if (Array.isArray(rows) && rows.length) {
+    const mapped = rows.map(mapRow)
+    writeLocal(COMPLAINTS_KEY, mapped)
+    return mapped
+  }
 
-  if (error) throw error
-  if (data?.length) return data.map(mapRow)
-
-  const { error: seedError } = await supabase.from('grievances').upsert(
-    syntheticComplaints.map((row) => ({ ...row, verified: false })),
-    { onConflict: 'id' },
-  )
-  if (seedError) throw seedError
+  await replaceComplaints(syntheticComplaints.map((row) => ({ ...row, verified: false })))
   return syntheticComplaints.map(mapRow)
 }
 
@@ -90,18 +102,14 @@ export async function saveComplaint(row) {
     : [...current, row]
   writeLocal(COMPLAINTS_KEY, next)
 
-  if (!supabase) return
-  const { error } = await supabase.from('grievances').upsert({ ...row, verified: Boolean(row.verified) }, { onConflict: 'id' })
-  if (error) throw error
+  if (dbMode !== 'api') return
+  await apiRequestSafe('save', { row })
 }
 
 export async function replaceComplaints(rows) {
   writeLocal(COMPLAINTS_KEY, rows)
-  if (!supabase) return
-  const { error: clearError } = await supabase.from('grievances').delete().neq('id', '')
-  if (clearError) throw clearError
-  const { error } = await supabase.from('grievances').upsert(rows, { onConflict: 'id' })
-  if (error) throw error
+  if (dbMode !== 'api') return
+  await apiRequestSafe('replace', { rows })
 }
 
 export async function resetComplaints() {
@@ -109,14 +117,10 @@ export async function resetComplaints() {
 }
 
 export async function loadAudit() {
-  if (!supabase) return readLocal(AUDIT_KEY, [])
-  const { data, error } = await supabase
-    .from('audit_log')
-    .select('*')
-    .order('created_at', { ascending: false })
-    .limit(100)
-  if (error) throw error
-  return data ?? []
+  if (dbMode !== 'api') return readLocal(AUDIT_KEY, [])
+  const rows = await apiRequest('audit')
+  writeLocal(AUDIT_KEY, rows)
+  return rows
 }
 
 export async function appendAudit(event, refId, detail, hash = null) {
@@ -125,23 +129,30 @@ export async function appendAudit(event, refId, detail, hash = null) {
     ref_id: refId,
     detail,
     hash,
-    actor: 'anon',
+    actor: dbMode === 'api' ? 'server' : 'anon',
     created_at: new Date().toISOString(),
   }
 
-  if (!supabase) {
-    writeLocal(AUDIT_KEY, [entry, ...readLocal(AUDIT_KEY, [])].slice(0, 100))
-    return entry
-  }
+  writeLocal(AUDIT_KEY, [entry, ...readLocal(AUDIT_KEY, [])].slice(0, 100))
 
-  const { data, error } = await supabase.from('audit_log').insert(entry).select().single()
-  if (error) throw error
-  return data
+  if (dbMode !== 'api') return entry
+  return (await apiRequestSafe('audit', { entry })) ?? entry
 }
 
 export async function verifyComplaint(id, rows) {
   const row = rows.find((item) => item.id === id)
   if (!row) return null
+
+  if (dbMode === 'api') {
+    const result = await apiRequestSafe('verify', { id })
+    if (result?.row) {
+      writeLocal(COMPLAINTS_KEY, readComplaintsLocal().map((item) => (
+        item.id === id ? mapRow(result.row) : item
+      )))
+      return mapRow(result.row)
+    }
+  }
+
   const hash = await hashRecords([row])
   const verifiedRow = { ...row, verified: true, verification_hash: hash }
   await saveComplaint(verifiedRow)
@@ -150,5 +161,9 @@ export async function verifyComplaint(id, rows) {
 }
 
 export async function datasetFingerprint(rows) {
+  if (dbMode === 'api') {
+    const result = await apiRequest('fingerprint')
+    return result.hash
+  }
   return hashRecords(rows)
 }

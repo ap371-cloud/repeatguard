@@ -34,9 +34,9 @@ export default function OverviewPage() {
           <p className="mt-0.5 text-xs text-muted">Screen an incoming complaint, trace its cause line, then watch the repeat-rate projection move.</p>
         </div>
         <div className="flex items-center gap-2">
-          <Badge tone={dbMode === 'supabase' ? 'low' : 'elevated'}>
+          <Badge tone={dbMode === 'api' ? 'low' : 'elevated'}>
             <Database size={12} className="mr-1" aria-hidden="true" />
-            {dbMode === 'supabase' ? 'Supabase live' : 'Local demo'}
+            {dbMode === 'api' ? 'Supabase live' : 'Local demo'}
           </Badge>
           <span className="tabular text-[11px] text-faint">{fingerprint.slice(0, 10) || '…'}</span>
         </div>
