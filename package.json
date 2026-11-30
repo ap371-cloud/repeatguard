@@ -9,7 +9,9 @@
     "preview": "vite preview",
     "db:setup": "node scripts/apply-schema.mjs",
     "db:check": "node scripts/check-db.mjs",
-    "db:harden": "node scripts/harden-rls.mjs"
+    "db:harden": "node scripts/harden-rls.mjs",
+    "test": "node --test",
+    "test:watch": "node --test --watch"
   },
   "dependencies": {
     "@fontsource/fira-code": "^5.2.8",

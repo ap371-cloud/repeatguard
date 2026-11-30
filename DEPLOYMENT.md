@@ -5,7 +5,7 @@ PR: https://github.com/ap371-cloud/repeatguard/pull/1
 
 ## Architecture
 
-The browser has **no database key**. Production builds call a same-origin Vercel Function at `/api/db`. That function holds the Postgres connection string in an encrypted Vercel Secret (`DATABASE_URL`) and talks to Supabase server-side.
+The browser has **no database key**. Production builds call a same-origin Vercel Function at `/api/db`. That function holds the Postgres connection string in an encrypted Vercel Secret (`DATABASE_URL`) and talks to Supabase server-side. The endpoint validates payloads and never deletes existing grievance rows during CSV/bulk upserts.
 
 ```text
 Browser (no keys) → /api/db (Vercel Function) → Supabase Postgres
@@ -66,6 +66,9 @@ npm run dev
 Without env, the app shows `local · offline`. To test the real API locally, use `vercel dev` with `DATABASE_URL` in `.env.local` — the app then shows `api · live`.
 
 ## 4. Security notes
+
+- The current public demo API does **not** implement user authentication or role-based authorization. Server-side secrets are protected from the browser, but anyone who can reach the public endpoint may still attempt reads/writes. Do not use real citizen data or expose the API for operational use until authentication, authorization, rate limiting, and abuse controls are implemented.
+- Bulk `replace` currently performs validated upserts and does not delete existing records. Use a separately authenticated administrative workflow if full dataset replacement is ever required.
 
 - No browser key, service-role key, or password lives in the repo or frontend bundle.
 - `anon` and `authenticated` have zero table grants and zero policies.
