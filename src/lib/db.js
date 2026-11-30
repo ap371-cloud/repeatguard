@@ -2,7 +2,7 @@ import { syntheticComplaints } from '../data/sampleData.js'
 
 const API_ENDPOINT = '/api/db'
 
-// Production builds speak only to the server proxy; no browser key exists.
+// Production builds speak only to the server proxy; no database key is shipped to the browser.
 export const dbMode = import.meta.env.PROD ? 'api' : 'local'
 
 const COMPLAINTS_KEY = 'repeatguard:v1'
@@ -51,7 +51,7 @@ function mapRow(row) {
 
 async function apiRequest(action, payload = null) {
   const isWrite = payload !== null
-  const response = await fetch(isWrite ? API_ENDPOINT : `${API_ENDPOINT}?action=${action}`, {
+  const response = await fetch(isWrite ? API_ENDPOINT : `${API_ENDPOINT}?action=${encodeURIComponent(action)}`, {
     method: isWrite ? 'POST' : 'GET',
     headers: isWrite ? { 'Content-Type': 'application/json' } : undefined,
     body: isWrite ? JSON.stringify({ action, ...payload }) : undefined,
@@ -61,14 +61,6 @@ async function apiRequest(action, payload = null) {
     throw new Error(`DB API ${response.status}: ${detail.slice(0, 160)}`)
   }
   return response.json()
-}
-
-async function apiRequestSafe(action, payload) {
-  try {
-    return await apiRequest(action, payload)
-  } catch {
-    return null
-  }
 }
 
 export async function hashRecords(rows) {
@@ -85,31 +77,26 @@ export async function loadComplaints() {
   if (dbMode !== 'api') return readComplaintsLocal()
 
   const rows = await apiRequest('bootstrap')
-  if (Array.isArray(rows) && rows.length) {
-    const mapped = rows.map(mapRow)
-    writeLocal(COMPLAINTS_KEY, mapped)
-    return mapped
-  }
-
-  await replaceComplaints(syntheticComplaints.map((row) => ({ ...row, verified: false })))
-  return syntheticComplaints.map(mapRow)
+  if (!Array.isArray(rows)) throw new Error('Invalid grievance response from database')
+  const mapped = rows.map(mapRow)
+  writeLocal(COMPLAINTS_KEY, mapped)
+  return mapped
 }
 
 export async function saveComplaint(row) {
+  if (dbMode === 'api') await apiRequest('save', { row })
+
   const current = readComplaintsLocal()
   const next = current.some((item) => item.id === row.id)
     ? current.map((item) => (item.id === row.id ? row : item))
     : [...current, row]
   writeLocal(COMPLAINTS_KEY, next)
-
-  if (dbMode !== 'api') return
-  await apiRequestSafe('save', { row })
 }
 
 export async function replaceComplaints(rows) {
+  if (!Array.isArray(rows)) throw new TypeError('Grievances must be an array')
+  if (dbMode === 'api') await apiRequest('replace', { rows })
   writeLocal(COMPLAINTS_KEY, rows)
-  if (dbMode !== 'api') return
-  await apiRequestSafe('replace', { rows })
 }
 
 export async function resetComplaints() {
@@ -119,24 +106,31 @@ export async function resetComplaints() {
 export async function loadAudit() {
   if (dbMode !== 'api') return readLocal(AUDIT_KEY, [])
   const rows = await apiRequest('audit')
+  if (!Array.isArray(rows)) throw new Error('Invalid audit response from database')
   writeLocal(AUDIT_KEY, rows)
   return rows
 }
 
 export async function appendAudit(event, refId, detail, hash = null) {
+  if (dbMode === 'api') {
+    const saved = await apiRequest('audit', {
+      entry: { event, ref_id: refId, detail, hash },
+    })
+    const current = readLocal(AUDIT_KEY, [])
+    writeLocal(AUDIT_KEY, [saved, ...current].slice(0, 100))
+    return saved
+  }
+
   const entry = {
     event,
     ref_id: refId,
     detail,
     hash,
-    actor: dbMode === 'api' ? 'server' : 'anon',
+    actor: 'anon',
     created_at: new Date().toISOString(),
   }
-
   writeLocal(AUDIT_KEY, [entry, ...readLocal(AUDIT_KEY, [])].slice(0, 100))
-
-  if (dbMode !== 'api') return entry
-  return (await apiRequestSafe('audit', { entry })) ?? entry
+  return entry
 }
 
 export async function verifyComplaint(id, rows) {
@@ -144,13 +138,15 @@ export async function verifyComplaint(id, rows) {
   if (!row) return null
 
   if (dbMode === 'api') {
-    const result = await apiRequestSafe('verify', { id })
-    if (result?.row) {
-      writeLocal(COMPLAINTS_KEY, readComplaintsLocal().map((item) => (
-        item.id === id ? mapRow(result.row) : item
-      )))
-      return mapRow(result.row)
-    }
+    const result = await apiRequest('verify', { id })
+    if (!result?.row) throw new Error('Verification did not return an updated record')
+    const updated = mapRow(result.row)
+    writeLocal(COMPLAINTS_KEY, readComplaintsLocal().map((item) => (
+      item.id === id ? updated : item
+    )))
+    const currentAudit = readLocal(AUDIT_KEY, [])
+    if (result.audit) writeLocal(AUDIT_KEY, [result.audit, ...currentAudit].slice(0, 100))
+    return updated
   }
 
   const hash = await hashRecords([row])
@@ -163,6 +159,7 @@ export async function verifyComplaint(id, rows) {
 export async function datasetFingerprint(rows) {
   if (dbMode === 'api') {
     const result = await apiRequest('fingerprint')
+    if (!result?.hash) throw new Error('Fingerprint response is missing its hash')
     return result.hash
   }
   return hashRecords(rows)
