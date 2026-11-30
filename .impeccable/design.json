@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T15:20:00Z",
+  "title": "Design System: RepeatGuard",
+  "extensions": {
+    "colorMeta": {
+      "shell": { "role": "neutral", "displayName": "Black Enamel", "canonical": "#0b0909", "tonalRamp": ["#030202", "#0b0909", "#171211", "#231a18", "#33241f", "#483129", "#63463b", "#8a6657"] },
+      "panel": { "role": "neutral", "displayName": "Char Panel", "canonical": "#171211", "tonalRamp": ["#080606", "#171211", "#231a18", "#33241f", "#483129", "#63463b", "#8a6657", "#b08a76"] },
+      "panel-raised": { "role": "neutral", "displayName": "Raised Char", "canonical": "#231a18", "tonalRamp": ["#0e0a09", "#231a18", "#33241f", "#483129", "#63463b", "#8a6657", "#b08a76", "#d2b09a"] },
+      "seam": { "role": "neutral", "displayName": "Warm Seam", "canonical": "#3d2a26", "tonalRamp": ["#1b1210", "#3d2a26", "#523831", "#6b4a41", "#886052", "#a87c6b", "#c79d8a", "#e3c6b5"] },
+      "ink": { "role": "neutral", "displayName": "Porcelain Cream", "canonical": "#fff5ed", "tonalRamp": ["#6e5f56", "#9a8578", "#bb9f90", "#d6bcab", "#ead6c6", "#f5e8dc", "#fff5ed", "#ffffff"] },
+      "muted": { "role": "neutral", "displayName": "Warm Muted", "canonical": "#d8b8ac", "tonalRamp": ["#4d342d", "#6b4a41", "#886052", "#a87c6b", "#c79d8a", "#d8b8ac", "#ead3c7", "#f5e8df"] },
+      "faint": { "role": "neutral", "displayName": "Dim Seam Text", "canonical": "#a08177", "tonalRamp": ["#30201c", "#4d342d", "#6b4a41", "#886052", "#a08177", "#bfa196", "#d8b8ac", "#ead6c6"] },
+      "road": { "role": "primary", "displayName": "Light Red", "canonical": "#ff9e96", "tonalRamp": ["#5c2521", "#8b352f", "#b74840", "#dd6a61", "#ff9e96", "#ffb5ae", "#ffcec9", "#ffe7e4"] },
+      "power": { "role": "primary", "displayName": "Light Golden", "canonical": "#f6d08c", "tonalRamp": ["#5e471b", "#8b6828", "#b78c38", "#ddae52", "#f6d08c", "#f9dda6", "#fbe8c5", "#fdf4e2"] },
+      "water": { "role": "secondary", "displayName": "Sand Line", "canonical": "#e9c6a2", "tonalRamp": ["#59402d", "#835e42", "#ad805c", "#d3a37d", "#e9c6a2", "#f0d5b8", "#f6e5d3", "#fbf3e9"] },
+      "sanitation": { "role": "secondary", "displayName": "Pale Cream", "canonical": "#f0dfca", "tonalRamp": ["#5e5040", "#8a755c", "#b39b7c", "#d5bd9f", "#f0dfca", "#f5e8d6", "#f9f0e5", "#fdf8f1"] },
+      "public-health": { "role": "secondary", "displayName": "Deep Rose", "canonical": "#cf8d84", "tonalRamp": ["#4a2b27", "#6f3f39", "#98584f", "#bf756b", "#cf8d84", "#dda79f", "#eac5be", "#f5e0dc"] },
+      "focus": { "role": "primary", "displayName": "Focus Golden", "canonical": "#f6d08c", "tonalRamp": ["#5e471b", "#8b6828", "#b78c38", "#ddae52", "#f6d08c", "#f9dda6", "#fbe8c5", "#fdf4e2"] }
+    },
+    "typographyMeta": {
+      "body": { "displayName": "Fira Sans Body", "purpose": "Interface copy at 13px / 1.5." },
+      "label": { "displayName": "Fira Sans Label", "purpose": "Controls, badges, and table headers at 11px / 500." },
+      "metric": { "displayName": "Fira Code Metric", "purpose": "Scores, IDs, dates, counts, and hashes at 24px / 600 tabular." },
+      "micro": { "displayName": "Fira Code Micro", "purpose": "DB status, subtitle ticks, and table metadata at 10px." }
+    },
+    "shadows": [
+      { "name": "panel-ambient", "value": "0 14px 34px rgba(0,0,0,0.42)", "purpose": "Single ambient shadow under panels." }
+    ],
+    "motion": [
+      { "name": "ease-standard", "value": "cubic-bezier(0.4, 0, 0.2, 1)", "purpose": "Default easing for hover and expansion." },
+      { "name": "trace-dash", "value": "1.6s linear infinite", "purpose": "Animated cream route trace on the active cause line." },
+      { "name": "soft-pulse", "value": "2.4s ease-in-out infinite", "purpose": "Live DB chip indicator." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Commits the main action: trace, accept, verify, or file.",
+      "html": "<button class=\"ds-btn-primary\">TRACE REPEAT RISK</button>",
+      "css": ".ds-btn-primary { background: #f6d08c; color: #0b0909; border: 1px solid #f6d08c; border-radius: 6px; padding: 10px 16px; font-family: 'Fira Sans', sans-serif; font-size: 12px; font-weight: 600; cursor: pointer; transition: background .15s ease; } .ds-btn-primary:hover { background: #ffdfa8; } .ds-btn-primary:focus-visible { outline: 2px solid #f6d08c; outline-offset: 2px; } .ds-btn-primary:disabled { opacity: .4; cursor: not-allowed; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary and reversible actions on the same surface.",
+      "html": "<button class=\"ds-btn-ghost\">UPLOAD CSV</button>",
+      "css": ".ds-btn-ghost { background: transparent; color: #fff5ed; border: 1px solid #3d2a26; border-radius: 6px; padding: 8px 12px; font-family: 'Fira Sans', sans-serif; font-size: 12px; font-weight: 500; cursor: pointer; transition: background .15s ease, border-color .15s ease; } .ds-btn-ghost:hover { background: #231a18; border-color: #6b4a41; } .ds-btn-ghost:focus-visible { outline: 2px solid #f6d08c; outline-offset: 2px; }"
+    },
+    {
+      "name": "Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Workbench region cut from char-black with a warm hairline seam.",
+      "html": "<section class=\"ds-panel\"><header class=\"ds-panel-head\"><strong>Repeat Radar</strong><span class=\"ds-panel-meta\">new complaint screening</span></header><div class=\"ds-panel-body\">Panel content</div></section>",
+      "css": ".ds-panel { background: #171211; border: 1px solid #3d2a26; border-radius: 10px; box-shadow: 0 14px 34px rgba(0,0,0,0.42); overflow: hidden; } .ds-panel-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 12px 16px; border-bottom: 1px solid #3d2a26; color: #fff5ed; font-family: 'Fira Sans', sans-serif; } .ds-panel-head strong { font-size: 14px; font-weight: 600; } .ds-panel-meta { color: #d8b8ac; font-family: 'Fira Code', monospace; font-size: 11px; } .ds-panel-body { padding: 16px; color: #fff5ed; font-family: 'Fira Sans', sans-serif; font-size: 13px; line-height: 1.5; }"
+    },
+    {
+      "name": "Sidebar Nav Active",
+      "kind": "nav",
+      "refersTo": "nav-active",
+      "description": "Persistent section link with a seam-bordered raised active surface.",
+      "html": "<a class=\"ds-nav-active\" href=\"/radar\">Repeat Radar</a>",
+      "css": ".ds-nav-active { display: flex; align-items: center; gap: 12px; border: 1px solid #3d2a26; background: #231a18; color: #fff5ed; border-radius: 6px; padding: 8px 12px; font-family: 'Fira Sans', sans-serif; font-size: 14px; text-decoration: none; } .ds-nav-active:hover { background: #33241f; } .ds-nav-active:focus-visible { outline: 2px solid #f6d08c; outline-offset: 2px; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Text and select control with a focus-gated golden border.",
+      "html": "<input class=\"ds-input\" placeholder=\"Type the incoming complaint…\" />",
+      "css": ".ds-input { width: 100%; background: rgba(11,9,9,.7); color: #fff5ed; border: 1px solid #3d2a26; border-radius: 6px; padding: 8px 12px; font-family: 'Fira Sans', sans-serif; font-size: 13px; } .ds-input::placeholder { color: #a08177; } .ds-input:hover { border-color: #6b4a41; } .ds-input:focus { outline: none; border-color: #f6d08c; box-shadow: 0 0 0 2px rgba(246,208,140,.3); }"
+    },
+    {
+      "name": "State Badge",
+      "kind": "chip",
+      "refersTo": "badge",
+      "description": "Risk bands, DB state, and verification flags in one compact label.",
+      "html": "<span class=\"ds-badge\">Elevated</span>",
+      "css": ".ds-badge { display: inline-flex; align-items: center; border: 1px solid rgba(246,208,140,.7); border-radius: 6px; padding: 2px 8px; background: rgba(246,208,140,.1); color: #f6d08c; font-family: 'Fira Sans', sans-serif; font-size: 11px; font-weight: 500; }"
+    },
+    {
+      "name": "Cause Trail",
+      "kind": "custom",
+      "refersTo": "panel",
+      "description": "Signature transit map: complaint stations converge on a root-cause interchange.",
+      "html": "<svg class=\"ds-cause-trail\" viewBox=\"0 0 320 100\" role=\"img\" aria-label=\"Cause network\"><path d=\"M20 25 L110 25 L160 50 L220 50\" fill=\"none\" stroke=\"#f6d08c\" stroke-width=\"2\"/><path d=\"M20 70 L110 70 L160 50 L220 50\" fill=\"none\" stroke=\"#ff9e96\" stroke-width=\"2\"/><circle cx=\"20\" cy=\"25\" r=\"4\" fill=\"#0b0909\" stroke=\"#f6d08c\" stroke-width=\"2\"/><circle cx=\"20\" cy=\"70\" r=\"4\" fill=\"#0b0909\" stroke=\"#ff9e96\" stroke-width=\"2\"/><circle cx=\"220\" cy=\"50\" r=\"9\" fill=\"#0b0909\" stroke=\"#fff5ed\" stroke-width=\"2\"/></svg>",
+      "css": ".ds-cause-trail { width: 100%; height: auto; background: #0b0909; border: 1px solid #3d2a26; border-radius: 10px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Warm Enamel Ledger",
+    "overview": "RepeatGuard is an officer's ledger for repeat grievances: black enamel ground, cream figures, light red for risk, and light golden for action. It is deliberately not a cool-blue SaaS dashboard. Every function lives on its own page, reachable from a persistent left rail, so the work stays legible as the dataset grows.\n\nThe product loop is unchanged: screen a complaint, inspect the evidence behind a cause line, accept a preventive action, verify the record, and watch the repeat-rate projection move. Database writes and audit events make that loop durable without adding a login screen.",
+    "keyCharacteristics": [
+      "Dedicated page per function, persistent navigation.",
+      "Black + light red + light golden, used only with meaning.",
+      "Evidence first, action second, verification third.",
+      "Optional Supabase persistence with local fallback.",
+      "Append-only audit trail and SHA-256 record/dataset hashes."
+    ],
+    "rules": [
+      { "name": "The Ground Rule", "body": "Black is the ground, not a backdrop for floating white cards. Panels are cut from char-black and separated by warm hairline seams.", "section": "colors" },
+      { "name": "The Ink Rule", "body": "Light red marks risk, light golden marks action and focus, pale cream marks prevented or verified. Colour never decorates.", "section": "colors" },
+      { "name": "The Contrast Rule", "body": "Body text uses ink or muted on shell/panel. faint is metadata only. Every focus ring uses focus with a 2px offset.", "section": "colors" },
+      { "name": "The Two-Voice Rule", "body": "Fira Sans explains; Fira Code measures. Never set prose in the mono face and never set a number in the sans face when it sits in a metric row.", "section": "typography" },
+      { "name": "The Page Rule", "body": "One function per route. Do not collapse separate functions back into one scrolling page.", "section": "layout" },
+      { "name": "The Column Rule", "body": "Give the primary action the wider column and the evidence/db context the narrower one. Keep table pages full-width.", "section": "layout" },
+      { "name": "The Station Rule", "body": "A circle always means a node in the cause network or a status dot. If it is not one of those, use a rectangle.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep each function on its own page.",
+      "Do use Fira Code for every score, ID, date, count, and hash.",
+      "Do show evidence and audit events beside the action that created them.",
+      "Do keep Supabase keys publishable-only and out of source control."
+    ],
+    "donts": [
+      "Don't add hero sections, cool blues, or decorative gradients.",
+      "Don't use colour without a state or department meaning.",
+      "Don't fabricate real citizen data; keep the dataset visibly synthetic.",
+      "Don't ship anonymous RLS policies to production without tightening them."
+    ]
+  }
+}
