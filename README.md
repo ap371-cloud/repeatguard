@@ -1,127 +1,108 @@
 <!--
-  RepeatGuard
-  A judge-friendly project overview. Keep claims aligned with the implementation.
+  RepeatGuard — project presentation
+  Keep all implementation claims aligned with the code.
 -->
 
 <div align="center">
 
-# RepeatGuard
+<img src="https://raw.githubusercontent.com/ap371-cloud/repeatguard/main/public/repeatguard-banner.svg" alt="RepeatGuard — Find the pattern. Understand the cause. Prevent the repeat." width="100%" />
 
-### From closing complaints to preventing their recurrence.
+<br />
+
+[![Live Demo](https://img.shields.io/badge/OPEN-LIVE_DEMO-f6d08c?style=for-the-badge&logo=vercel&logoColor=111111)](https://repeatguard.vercel.app)
+[![Source Code](https://img.shields.io/badge/EXPLORE-SOURCE-231a18?style=for-the-badge&logo=github&logoColor=fff5ed)](https://github.com/ap371-cloud/repeatguard)
+[![React](https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react&logoColor=111111)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Vite-6-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vite.dev/)
+[![License](https://img.shields.io/badge/Prototype-Hackathon_Project-ff9e96?style=flat-square)](#security-privacy--responsible-use)
 
 **Grievance Root-Cause Intelligence & Repeat-Complaint Prevention**
 
-A multi-page grievance intelligence prototype that surfaces recurring complaint patterns, presents evidence-backed *probable* causes, and helps teams plan preventive actions instead of repeatedly closing the same tickets.
-
-<br />
-
-[![Live Demo](https://img.shields.io/badge/Live-Demo-f6d08c?style=for-the-badge&logo=vercel&logoColor=111111)](https://repeatguard.vercel.app)
-[![Repository](https://img.shields.io/badge/GitHub-Source-171211?style=for-the-badge&logo=github)](https://github.com/ap371-cloud/repeatguard)
-[![React](https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=111111)](https://react.dev/)
-[![Vite](https://img.shields.io/badge/Vite-6-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/)
-
-<br />
-
-*Open the live demo · Explore the code · Follow the complaint-to-prevention workflow*
+*From closing complaints to preventing their recurrence.*
 
 </div>
 
 ---
 
-## The problem
+## At a glance
 
-A complaint is marked **Resolved**. A few days later, the same road floods, the same feeder trips, or the same garbage route is missed again.
+| 420 synthetic records | 7 dedicated pages | 5 service departments | 8 sample wards |
+|:---:|:---:|:---:|:---:|
+| Deterministic demo data | End-to-end workflow | Power, Sanitation, Roads, Water, Public Health | Sample locations only |
 
-The ticket may be closed, but the underlying service failure remains.
+> **The problem:** A complaint gets marked resolved. A few days later, the same road floods, the same feeder trips, or the same waste route is missed again. The ticket is closed—but the service failure remains.
+>
+> **The idea:** RepeatGuard looks across complaints, surfaces recurring patterns, presents probable causes with supporting evidence, and helps teams track preventive actions.
 
-Most basic grievance workflows focus on individual tickets. RepeatGuard focuses on the pattern **across tickets**:
+## Why RepeatGuard is different
 
-- Are similar complaints appearing in the same ward or department?
-- Which earlier complaints provide evidence of recurrence?
-- What probable operational issue could connect these complaints?
-- What preventive action could be assigned and tracked?
-- Can the complaint record and its verification trail be checked later?
+Most basic grievance workflows focus on one ticket at a time. RepeatGuard focuses on recurrence **across tickets**.
 
-> **The core idea:** Complaint closure is an event. Recurrence prevention is the outcome we should work towards.
+- **Pattern over ticket:** compare incoming complaints with historical records.
+- **Evidence before explanation:** show matching complaints and the signals behind a repeat score.
+- **Probable, not pretend certainty:** surface rule-based cause hypotheses for human review.
+- **Prevention workflow:** track proposed actions and a clearly labelled scenario projection.
+- **Traceability:** inspect record fingerprints and audit events.
 
-## What RepeatGuard does
+The application is a decision-support prototype. It does not autonomously decide fault, prove a root cause, or replace field investigation.
 
-RepeatGuard turns a collection of grievance records into a guided analysis workflow:
+## Explore the product
 
-1. **Capture** a complaint through a structured intake page.
-2. **Screen** it against historical records using text similarity and contextual signals.
-3. **Group** related complaints into recurring patterns.
-4. **Investigate** probable causes with supporting complaint evidence.
-5. **Plan** a preventive action and view an explicitly labelled scenario projection.
-6. **Verify** records with SHA-256 fingerprints and inspect the audit trail.
-
-The application is a decision-support prototype. It helps surface patterns for human review; it does not autonomously decide fault, prove a root cause, or replace an officer's field investigation.
-
-## Product tour
-
-The interface is intentionally split into dedicated pages rather than one long dashboard. Use the persistent navigation to move through the workflow.
-
-| Page | Route | Purpose |
+| Page | Route | What to explore |
 |---|---|---|
 | Overview | `/` | Snapshot of grievance activity, repeat patterns, and priority clusters |
-| Repeat Radar | `/radar` | Compare a complaint with historical records and inspect the strongest matches |
+| Repeat Radar | `/radar` | Compare a complaint with historical records and inspect strongest matches |
 | Root Causes | `/causes` | Explore recurring clusters, supporting records, probable causes, and suggested actions |
 | Prevention | `/prevention` | Accept or undo preventive actions and compare baseline with a scenario projection |
 | Citizen Intake | `/intake` | Submit a structured complaint and receive a reference |
 | Grievance Queue | `/queue` | Search, filter, and review grievance records and statuses |
 | Audit & Verify | `/audit` | Verify records and inspect fingerprints and logged events |
 
-### The workflow at a glance
+### The complaint-to-prevention workflow
 
 ```mermaid
-flowchart TD
+flowchart LR
     A[Citizen Intake] --> B[Grievance Record]
     B --> C[Repeat Radar]
     C --> D[Similarity Evidence]
     D --> E[Root-Cause Clusters]
-    E --> F[Probable Cause + Suggested Action]
-    F --> G[Prevention Board]
+    E --> F[Probable Cause]
+    F --> G[Preventive Action]
     G --> H[Audit & Verify]
     B --> I[Grievance Queue]
     I --> C
-    H --> J[Verification Trail]
 ```
 
 ## Intelligence behind the interface
 
 ### 1. Text normalization and feature extraction
 
-Complaint text is lowercased, punctuation is normalized, and whitespace is cleaned. The analysis engine extracts:
-
-- Character trigrams, which can tolerate spelling variation and informal Hinglish wording.
-- Word features for additional topical context.
-- Inverse document frequency (IDF) weights to reduce the influence of features that appear in many records.
+Complaint text is lowercased, punctuation is normalized, and whitespace is cleaned. The analysis engine extracts character trigrams (which can tolerate spelling variation and informal Hinglish wording), word features for topical context, and inverse document frequency (IDF) weights.
 
 ### 2. Similarity scoring
 
 The engine compares TF-IDF-style feature vectors using **cosine similarity**. Repeat Radar also considers available context such as ward, department, asset mentions, recent similar filings, and a matching hashed citizen reference.
 
-The displayed repeat score is a **rule-based prioritization score**, not a calibrated probability that two complaints are duplicates. The page exposes matching records and reasons so a reviewer can inspect the evidence.
+The displayed repeat score is a **rule-based prioritization score**, not a calibrated probability that two complaints are duplicates. Matching records and reasons are shown for reviewer inspection.
 
 ### 3. Recurring-pattern clustering
 
-Complaints in the same ward and department are compared within a bounded time window. Similar records are connected, and connected components are used to form candidate groups. Small groups are filtered before being presented as recurring cause lines.
+Complaints in the same ward and department are compared within a bounded time window. Similar records are connected, and connected components form candidate groups. Small groups are filtered before being presented as recurring cause lines.
 
 ### 4. Probable cause suggestions
 
 Transparent keyword rules map recurring themes—such as feeder outages, missed waste pickup, water interruptions, and potholes after rain—to probable operational explanations and suggested preventive steps.
 
-These are **hypotheses for human review**, not verified engineering findings. The evidence list is shown alongside the suggestion to make that distinction clear.
+These are **hypotheses for human review**, not verified engineering findings. Supporting evidence is shown alongside each suggestion.
 
 ### 5. Prevention scenario
 
 When an action is accepted, the Prevention page updates a before/after scenario. The current model assumes a **42% reduction** in repeat filings for an accepted cause line.
 
-This is a configurable-style demonstration assumption in the current prototype, **not a measured impact result or a forecast validated with field data**. The interface labels it as a planning estimate.
+This is a demonstration assumption, **not measured impact or a field-validated forecast**. The interface labels it as a planning estimate.
 
 ### 6. Record verification
 
-SHA-256 fingerprints are generated for grievance records or a dataset snapshot. The verification flow records a verification event so a reviewer can inspect the associated record and audit entry.
+SHA-256 fingerprints are generated for grievance records or a dataset snapshot. The verification flow records an event so a reviewer can inspect the associated record and audit entry.
 
 A hash can help detect changes relative to a known fingerprint. It does not, by itself, prove who submitted a record or make a database absolutely immutable.
 
@@ -129,11 +110,11 @@ A hash can help detect changes relative to a known fingerprint. It does not, by 
 
 | Layer | Tools | Role |
 |---|---|---|
-| Frontend | React 18, Vite 6 | Component-based web application and development/build tooling |
-| Navigation | React Router | Dedicated routes for the seven product pages |
+| Frontend | React 18, Vite 6 | Component-based web application and build tooling |
+| Navigation | React Router | Dedicated routes for seven product pages |
 | Styling | Tailwind CSS 4, custom CSS | Responsive warm-dark interface |
 | Charts | Recharts | Grievance and prevention visualizations |
-| Icons | Lucide React | Consistent interface iconography |
+| Icons | Lucide React | Interface iconography |
 | Typography | Fira Sans, Fira Code | Self-hosted interface and data typography |
 | Data import | PapaParse | CSV parsing |
 | Persistence | Supabase Postgres | Optional persistent grievance and audit tables |
@@ -156,7 +137,7 @@ flowchart LR
 
 - **Local development:** the app uses a deterministic synthetic dataset and browser local storage. No database credentials are needed for the basic demo.
 - **Production deployment:** the frontend calls `/api/db`; the Vercel Function uses the server-side `DATABASE_URL` environment variable to connect to Postgres.
-- **Database schema:** `supabase/schema.sql` defines the `grievances` and `audit_log` tables. Review the security notes below before using a real deployment.
+- **Database schema:** `supabase/schema.sql` defines the `grievances` and `audit_log` tables. Review the security notes before using a real deployment.
 
 ## Synthetic demo data
 
@@ -274,6 +255,9 @@ Being explicit about these limitations is intentional: a useful public-service d
 repeatguard/
 ├── api/
 │   └── db.js                 # Server-side database endpoint
+├── public/
+│   ├── favicon.svg           # App mark
+│   └── repeatguard-banner.svg # GitHub project banner
 ├── scripts/                  # Database setup, checks, and hardening
 ├── src/
 │   ├── components/           # Shared layout and UI components
@@ -290,14 +274,14 @@ repeatguard/
 └── package.json
 ```
 
-## Demo & contribution
+## Demo & project links
 
 - **Live demo:** https://repeatguard.vercel.app
 - **Source code:** https://github.com/ap371-cloud/repeatguard
 - **Design system:** [DESIGN.md](./DESIGN.md)
 - **Deployment guide:** [DEPLOYMENT.md](./DEPLOYMENT.md)
 
-Contributions and review feedback are welcome. For substantial changes, open an issue or pull request describing the problem, the proposed change, and how it was tested.
+Contributions and review feedback are welcome. For substantial changes, open an issue or pull request describing the problem, proposed change, and how it was tested.
 
 ---
 
