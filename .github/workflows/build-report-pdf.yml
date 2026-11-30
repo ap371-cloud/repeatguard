@@ -17,6 +17,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Install Pandoc and PDF engine
         run: |
@@ -39,10 +41,11 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull --rebase origin main
           git add docs/REAL_WORLD_IMPLEMENTATION_REPORT.pdf
           if git diff --cached --quiet; then
             echo "PDF is already up to date."
           else
             git commit -m "docs: add generated implementation report PDF"
-            git push
+            git push origin HEAD:main
           fi
