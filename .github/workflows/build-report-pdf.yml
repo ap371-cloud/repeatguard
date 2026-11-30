@@ -1,0 +1,48 @@
+name: Build implementation report PDF
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/REAL_WORLD_IMPLEMENTATION_REPORT.md"
+      - ".github/workflows/build-report-pdf.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Pandoc and PDF engine
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pandoc texlive-xetex fonts-dejavu-core
+
+      - name: Generate PDF
+        run: |
+          pandoc docs/REAL_WORLD_IMPLEMENTATION_REPORT.md \
+            --from=gfm \
+            --pdf-engine=xelatex \
+            -V geometry:margin=0.8in \
+            -V mainfont="DejaVu Sans" \
+            -V colorlinks=true \
+            -V linkcolor=teal \
+            -V title="RepeatGuard: Real-World Implementation Report" \
+            -o docs/REAL_WORLD_IMPLEMENTATION_REPORT.pdf
+
+      - name: Commit generated PDF
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/REAL_WORLD_IMPLEMENTATION_REPORT.pdf
+          if git diff --cached --quiet; then
+            echo "PDF is already up to date."
+          else
+            git commit -m "docs: add generated implementation report PDF"
+            git push
+          fi
